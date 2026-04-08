@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>История создания первого в мире сайта</title>
+  <style>
+    /* Сброс и базовые переменные */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #86dddd;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* Контейнер и базовая сетка */
+    .page {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+    }
+
+    .container {
+      width: min(100%, 1200px);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    header {
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 2.5vw + 1rem, 2.25rem);
+    }
+
+    /* Навигация */
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      border-radius: 12px;
+      margin: 0 auto 16px;
+      width: min(100% - 32px, 1200px);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #dde600; /* контрастнее и спокойнее */
+      color: #111;
+      font-weight: 600;
+      transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: #000;
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0,0,0,.18);
+      outline: none;
+    }
+
+    /* Основной блок с содержимым */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.1);
+      overflow: clip;
+      margin-bottom: 16px;
+    }
+
+    .content {
+      display: grid;
+      gap: 24px;
+      padding: clamp(16px, 2vw + 8px, 32px);
+      /* 1 колонка на телефонах, 2 на планшетах и десктопах */
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .content {
+        grid-template-columns: 1.1fr .9fr; /* немного шире текст */
+        align-items: start;
+      }
+    }
+
+    .prose {
+      font-size: clamp(1rem, .2vw + .95rem, 1.125rem);
+    }
+
+    .prose p { margin: 0 0 1rem; }
+
+    /* Блок изображений */
+    .media {
+      display: grid;
+      gap: 12px;
+    }
+
+    .media img {
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* Для сетки изображений — адаптив */
+    @media (min-width: 480px) {
+      .media {
+        grid-template-columns: 1fr 1fr;
+      }
+      .media img:first-child {
+        grid-column: 1 / -1; /* первое изображение на всю ширину */
+      }
+    }
+
+    /* Подвал */
+    footer {
+      padding: 20px 0 32px;
+      text-align: center;
+    }
+
+    .cta-link {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #f1f1f1;
+      color: #111;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+    .cta-link:hover,
+    .cta-link:focus-visible {
+      background: #e6e6e6;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* Предпочтения по сниженной анимации */
+    @media (prefers-reduced-motion: reduce) {
+      .nav-link, .cta-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="container" role="banner">
+      <h1>История создания первого в мире сайта</h1>
+    </header>
+
+    <nav aria-label="Основная навигация">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Главная</a></li>
+        <li><a class="nav-link" href="neiro.html">История</a></li>
+        <li><a class="nav-link" href="future.html">Инструменты для создания сайта</a></li>
+        <li><a class="nav-link" href="milestones.html">Основы</a></li>
+      </ul>
+    </nav>
+
+    <main class="container card" role="main">
+      <section class="content">
+        <article class="prose">
+          <p>Основателем первого веб-сайта в мире считается британский физик, ученый и талантливый программист Тим Бернерс-Ли. Во время своей работы в Европейском Центре по ядерным исследованиям (CERN) в 1989 году он предложил руководству своего подразделения идею World Wide Web (Всемирная паутина). Основной целью было упростить обмен данными, разместив их в сети, чтобы ученым и исследователям было легче обмениваться информацией. Хотя идея была одобрена, финансирование на реализацию проекта было ограниченное. Бернерс-Ли получил только один персональный компьютер фирмы NeXT для проведения своих экспериментов. Вместе с бельгийским разработчиком Робертом Кайо в 1990 году удалось создать первый веб-сайт (http://info.cern.ch), а также веб-браузер и редактор страниц, используя этот компьютер.</p>
+          <p>Первый веб-сайт был достаточно простой: печатный текст и никакой компьютерной графики и тем более мультимедиа. Содержал веб-сайт основную информацию о проекте World Wide Web. Страница демонстрировала возможности языка HTML (язык гипертекстовой разметки) и позволяла пользователям переходить по ссылкам, открывая новые страницы. Позже сайт стал своеобразным каталогом сайтов, которые после обнародования этой технологии начали постепенно появляться.</p>
+          <p>Таким образом, благодаря усилиям Тима Бернерс-Ли и его коллеги Роберта Кайо был создан первый веб-сайт в мире. Этот важный момент в истории информационных технологий открыл двери к новому миру свободного обмена информацией и невероятным возможностям, которые мы сегодня имеем благодаря интернету.</p>
+        </article>
+
+        <aside class="media" aria-label="Фотографии создателей">
+          <img src="Tims.webp" alt="Тим Бернерс-Ли у компьютера NeXT" loading="lazy" width="800" height="600">
+          <img src="i.webp" alt="Роберт Кайо" loading="lazy" width="800" height="600">
+          <img src="il.jpg" alt="Тим Бернерс-Ли выступает с докладом" loading="lazy" width="800" height="600">
+        </aside>
+      </section>
+    </main>
+
+    <footer class="container" role="contentinfo">
+      <a class="cta-link" href="http://info.cern.ch" target="_blank" rel="noopener">Первый в мире сайт</a>
+    </footer>
+  </div>
+</body>
+</html>
